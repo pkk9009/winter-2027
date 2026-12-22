@@ -23,8 +23,9 @@ select{font:600 17px var(--sans);min-height:48px;padding:8px 10px;border:1.5px s
 input[type=radio],input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0;flex:none;accent-color:var(--navy)}
 .row{position:relative;display:grid;grid-template-columns:34px 1.3fr .9fr .8fr 1.5fr 44px;gap:8px 10px;align-items:end;padding:16px 0;border-bottom:1px dashed #b9c3d6}
 .cks,.more{grid-column:2/-1}.cks{display:flex;flex-wrap:wrap;gap:8px}.cks label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #b9c3d6;border-radius:99px;background:#fff;cursor:pointer}.cks label:has(:checked){background:var(--sky);border-color:var(--navy)}
-.more{display:grid;grid-template-columns:1.4fr .6fr 1.4fr;gap:10px;background:var(--sky);border-radius:8px;padding:12px}.more p{grid-column:1/-1}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--sky);border-radius:8px;padding:12px}.more p{grid-column:1/-1}
 .num{font-weight:800;color:var(--blue);line-height:48px}.x{width:44px;height:48px;border:0;background:none;color:var(--red);font:700 24px/1 var(--sans);cursor:pointer}
+.lb{font-size:16px;font-weight:600}.badge{background:#fff2cc;border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;color:var(--navy);align-self:center}.pay div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed #b9c3d6}.pay b{flex:none;font-size:20px;color:var(--navy);white-space:nowrap}.pay .now b{font-size:clamp(25px,7vw,32px)}.pay div:last-of-type{border:0}
 .agree label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-weight:500}.agree input{margin-top:3px}
 .bad{border-color:var(--red)!important;background:#fff3f2}
 #msg{color:var(--red);font-weight:700}
@@ -55,7 +56,7 @@ summary{cursor:pointer;font-size:21px;font-weight:700;color:var(--navy)}
     <fieldset class="card"><legend>교회</legend><div class="f">
       <label><span class="req">교회 이름</span><input name="church" required maxlength="60" autocomplete="organization"></label>
       <label><span class="req">교회 연락처</span><input name="churchTel" required maxlength="30" type="tel"></label>
-      <div role="radiogroup" aria-labelledby="sl"><b id="sl" class="req" style="font-size:16px;font-weight:600">미자립교회 여부</b><div class="pick"><label><input type="radio" name="small" value="O">예</label><label><input type="radio" name="small" value="X">아니요</label></div></div>
+      <div role="radiogroup" aria-labelledby="l-small"><b id="l-small" class="req lb">미자립교회 여부</b><div class="pick"><label><input type="radio" name="small" value="O">예</label><label><input type="radio" name="small" value="X">아니요</label></div></div>
     </div></fieldset>
 
     <fieldset class="card"><legend>담당자 <span class="small">교역자 또는 부장 교사</span></legend><div class="f">
@@ -63,24 +64,29 @@ summary{cursor:pointer;font-size:21px;font-weight:700;color:var(--navy)}
       <label><span class="req">직분</span><input name="mgrRole" required maxlength="30"></label>
       <label><span class="req">연락처</span><input name="mgrTel" required maxlength="30" type="tel" autocomplete="tel"></label>
       <label><span class="req">이메일</span><input name="mgrMail" required maxlength="100" type="email" autocomplete="email"></label>
-    </div><p class="small" style="margin-top:10px">공지사항을 받을 수 있는, 자주 사용하시는 메일을 적어 주시기 바랍니다.</p></fieldset>
+      <div role="radiogroup" aria-labelledby="l-mgrType"><b id="l-mgrType" class="req lb">구분</b><div class="pick"><label><input type="radio" name="mgrType" value="교역자">교역자</label><label><input type="radio" name="mgrType" value="교사">교사</label></div></div>
+      <div role="radiogroup" aria-labelledby="l-mgrJoin"><b id="l-mgrJoin" class="req lb">입회 여부</b><div class="pick"><label><input type="radio" name="mgrJoin" value="O">입회합니다</label><label><input type="radio" name="mgrJoin" value="X">하지 않습니다</label></div></div>
+      <div role="radiogroup" aria-labelledby="l-mgrStay"><b id="l-mgrStay" class="req lb">상주 여부</b><div class="pick"><label><input type="radio" name="mgrStay" value="O">상주합니다</label><label><input type="radio" name="mgrStay" value="X">하지 않습니다</label></div></div>
+    </div><p class="small" style="margin-top:10px">공지사항을 받을 수 있는, 자주 사용하시는 메일을 적어 주시기 바랍니다. <b>입회</b>를 고르시면 아래 명단에 자동으로 들어갑니다.</p></fieldset>
 
-    <fieldset class="card"><legend>운동원 명단</legend>
-      <p class="small">학년은 <b>2027년도</b> 기준입니다. </p>
-      <ul class="dots small"><li><b>대표자</b>: 교회에서 1명만 고를 수 있습니다.</li><li><b>예비대</b>: 2027년 20살이 되는 운동원입니다. 대학에 가서도 SFC 운동을 이어갈 수 있도록 각 학교 SFC와 연결해 드립니다.</li></ul>
+    <fieldset class="card"><legend>명단</legend>
+      <p class="small">입회하는 <b>운동원, 교사, 교역자</b>를 모두 적어 주시기 바랍니다. 학년은 <b>2027년도</b> 기준입니다. </p>
+      <ul class="dots small"><li><b>대표자</b>: 운동원 가운데 1명만 고를 수 있습니다.</li><li><b>예비대</b>: 2027년 20살이 되는 운동원입니다. 대학에 가서도 SFC 운동을 이어갈 수 있도록 각 학교 SFC와 연결해 드립니다.</li><li><b>상주</b>: 대회 기간에 머무는 교사와 교역자를 체크합니다.</li></ul>
       <div id="rows"></div>
       <div class="btns" style="margin-top:16px;align-items:center"><button type="button" class="btn line" id="add">+ 1명 추가</button><button type="button" class="btn line" id="add5">+ 5명 추가</button><b id="count" style="margin-left:auto" aria-live="polite"></b></div>
     </fieldset>
+
+    <div class="card"><h3>재정입회 금액</h3><div class="pay" id="payForm" aria-live="polite"></div></div>
 
     <fieldset class="card agree"><legend>개인정보 수집·이용 동의</legend>
       <ul class="dots" style="font-size:16px">
         <li>받는 곳: 경남마산&amp;경남남마산지방 SFC</li>
         <li>목적: 중고생대회 입회 접수와 운영, 공지사항 안내, 예비대 운동원의 학교 SFC 연결</li>
-        <li>항목: 교회·담당자·대표자 연락처, 운동원의 이름·학년·성별·복음학교 여부·특이사항, 예비대 운동원의 연락처·나이·진학 예정 학교</li>
+        <li>항목: 교회·담당자·대표자 연락처, 명단에 적은 분의 이름·학년 또는 구분·성별·복음학교 여부·상주 여부·특이사항, 예비대 운동원의 연락처</li>
         <li>보관: 대회와 정산을 마친 뒤 삭제합니다.</li>
         <li>동의하지 않으실 수 있으며, 이 경우 온라인 신청은 이용하실 수 없습니다.</li></ul>
       <label><input type="checkbox" name="agree1"><span class="req">위 내용에 동의합니다.</span></label>
-      <label><input type="checkbox" name="agree2"><span class="req">명단에 적은 운동원 본인에게 알리고 동의를 받았으며, 만 14세 미만은 보호자의 동의를 받았습니다.</span></label>
+      <label><input type="checkbox" name="agree2"><span class="req">명단에 적은 분들에게 알리고 동의를 받았으며, 만 14세 미만은 보호자의 동의를 받았습니다.</span></label>
     </fieldset>
     <label class="trap" aria-hidden="true">비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label>
     <p id="msg" role="alert"></p>
@@ -90,10 +96,10 @@ summary{cursor:pointer;font-size:21px;font-weight:700;color:var(--navy)}
 
   <div class="stack2" id="done" hidden>
     <div class="card tape" tabindex="-1" id="doneCard"><h3 style="font-size:27px">사무입회 신청을 받았습니다</h3><p id="doneP" style="margin:10px 0"></p><p>이 화면을 캡처해 두시기 바랍니다.</p><p class="tip"><b>수정할 내용이 있으면</b> 다시 제출하지 마시고, 담당자에게 따로 연락해 주시기 바랍니다.<br><span data-who></span></p></div>
-    <div class="card"><h3>아직 재정입회가 남아 있습니다</h3><p style="margin:8px 0">재정입회까지 하셔야 입회가 완료됩니다.</p><p>농협 (경남마산지부 SFC)</p><p class="big" id="acct"></p><p>입금자명은 <b class="red">교회 이름</b>으로 바꿔 주시기 바랍니다.</p><div class="btns" style="margin-top:14px"><a class="btn" href="index.html#join">입회비 계산과 안내 보기</a></div></div>
+    <div class="card"><h3>아직 재정입회가 남아 있습니다</h3><p style="margin:8px 0">재정입회까지 하셔야 입회가 완료됩니다.</p><div class="box pay" id="payDone" style="margin:14px 0 18px"></div><p>농협 (경남마산지부 SFC)</p><p class="big" id="acct"></p><p>입금자명은 <b class="red">교회 이름</b>으로 바꿔 주시기 바랍니다.</p><div class="btns" style="margin-top:14px"><a class="btn" href="index.html#join">입회 안내 다시 보기</a></div></div>
   </div>
 </div></main>
-<script src="data.js?v=5"></script>
-<script src="apply.js?v=4"></script>
+<script src="data.js?v=6"></script>
+<script src="apply.js?v=6"></script>
 </body>
 </html>

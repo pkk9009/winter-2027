@@ -54,9 +54,9 @@ $("fees").innerHTML = D.fees.map(f => `<li class="card">${f.name}<strong>${f.pri
 /* 입회비 계산 */
 $("calc").innerHTML = D.fees.map(f => `<div><label for="n-${f.id}">${f.name}<small>${won(f.price)}</small></label><input id="n-${f.id}" type="number" inputmode="numeric" min="0" max="999" placeholder="0"><span>명</span></div>`).join("");
 const sum = () => {
-  const n = D.fees.map(f => Math.max(0, Math.floor(+$("n-" + f.id).value || 0)));
-  const all = n.reduce((a, b) => a + b, 0), total = n.reduce((a, c, i) => a + c * D.fees[i].price, 0);
-  $("sum").innerHTML = all ? `모두 ${all}명 <span class="big">${won(total)}</span>${n[0] ? `<br><span class="small">선입회 ${n[0]}명의 선입회금은 ${won(n[0] * D.deposit)}입니다.</span>` : ""}` : "인원을 입력하면 합계가 나옵니다.";
+  const n = Object.fromEntries(D.fees.map(f => [f.id, Math.max(0, Math.floor(+$("n-" + f.id).value || 0))]));
+  const all = n.early + n.day + n.small, total = D.fees.reduce((a, f) => a + n[f.id] * f.price, 0), now = (n.early + n.small) * D.deposit;
+  $("sum").innerHTML = all ? `<span class="small">선입회 때 입금할 금액</span><br><span class="big">${won(now)}</span><br>대회 당일에 낼 금액 <b>${won(total - now)}</b><br>총 금액 <b>${won(total)}</b> (${all}명)` : "인원을 입력하면 금액이 나옵니다.";
 };
 $("calc").oninput = sum; sum();
 
