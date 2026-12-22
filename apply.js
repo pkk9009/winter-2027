@@ -64,9 +64,9 @@ function renum() {
 function pay(box, list, small) {
   if (!list.length || !small) { box.innerHTML = `<p class="small" style="margin-top:8px">미자립교회 여부와 명단을 적으시면 금액이 나옵니다.</p>`; return; }
   const price = id => D.fees.find(f => f.id === id).price;
-  const cheap = small === "O" ? list.length : list.filter(v => v.grade === "교역자").length, full = list.length - cheap;
+  const cheap = small === "O" ? list.length : list.filter(v => adult(v.grade)).length, full = list.length - cheap;
   const total = full * price("early") + cheap * price("small"), now = list.length * D.deposit;
-  const how = [full && `${won(price("early"))} × ${full}명`, cheap && `${small === "O" ? "미래자립교회" : "교역자"} ${won(price("small"))} × ${cheap}명`].filter(Boolean).join(" + ");
+  const how = [full && `${won(price("early"))} × ${full}명`, cheap && `${small === "O" ? "미래자립교회" : "교사·교역자"} ${won(price("small"))} × ${cheap}명`].filter(Boolean).join(" + ");
   box.innerHTML = `<div class="now"><span>선입회 때 입금할 금액<br><small class="small">1인 ${won(D.deposit)} × ${list.length}명</small></span><b>${won(now)}</b></div>
     <div><span>대회 당일에 낼 금액</span><b>${won(total - now)}</b></div>
     <div><span>총 금액<br><small class="small">${how}</small></span><b>${won(total)}</b></div>`;

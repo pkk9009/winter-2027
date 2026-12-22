@@ -12,7 +12,7 @@ const DATA = {
   fees: [
     { id: "early", name: "선입회", price: 100000, note: "~1. 4(월) · 선입회금 5만원" },
     { id: "day", name: "당일입회", price: 120000, note: "" },
-    { id: "small", name: "미래자립교회 · 교역자", price: 70000, note: "" },
+    { id: "small", name: "미래자립교회 · 교역자 · 교사", price: 70000, note: "" },
   ],
   deposit: 50000, // 선입회금
 
