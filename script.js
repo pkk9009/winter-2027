@@ -17,7 +17,7 @@ $("title").insertAdjacentHTML("beforeend", LETTERS.map(([x, y, w], i) => {
 }
 
 /* 시간표 */
-$("tabs").innerHTML = D.days.map((d, i) => `<button data-day="${i + 1}" aria-pressed="${!i}">${i + 1}일차<small>${d}</small></button>`).join("");
+$("tabs").innerHTML = `<button data-day="all" aria-pressed="true">전체<small>4일</small></button>` + D.days.map((d, i) => `<button data-day="${i + 1}" aria-pressed="false">${i + 1}일차<small>${d}</small></button>`).join("");
 $("tabs").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   $("grid").dataset.d = b.dataset.day;
@@ -59,6 +59,8 @@ const sum = () => {
   $("sum").innerHTML = all ? `모두 ${all}명 <span class="big">${won(total)}</span>${n[0] ? `<br><span class="small">선입회 ${n[0]}명의 선입회금은 ${won(n[0] * D.deposit)}입니다.</span>` : ""}` : "인원을 입력하면 합계가 나옵니다.";
 };
 $("calc").oninput = sum; sum();
+
+$("online").hidden = !D.applyUrl || Date.now() >= Date.parse(D.earlyEnd + "T23:59:59+09:00");
 
 /* 메일 · 문자 */
 $("mailtxt").textContent = D.mail; $("acct").textContent = D.account; $("mgr").textContent = `${D.manager.name} (${D.manager.tel})`;

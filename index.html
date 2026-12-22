@@ -16,7 +16,7 @@
 <link rel="icon" href="images/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -65,7 +65,7 @@
   <h2 class="hand" lang="en">Time Table<span class="sr" lang="ko"> 시간표</span></h2>
   <div class="card tape tt">
     <div class="tabs" id="tabs"></div>
-    <div class="grid" id="grid" data-d="1"></div>
+    <div class="grid" id="grid" data-d="all"></div>
     <p class="keys small"><span style="--k:#e1e8f4">주요 순서</span><span style="--k:#f5eae7">식사</span><span style="--k:#fff">모임</span><span style="--k:var(--navy)">+ 를 누르면 설명으로 이동합니다</span></p>
     <p class="small" style="margin-top:8px">시각이 적히지 않은 칸은 순서만 안내합니다.</p>
   </div>
@@ -97,6 +97,7 @@
     <p class="small" style="margin-top:8px">적어 두시면 아래 메일 제목과 문자 내용에 자동으로 들어갑니다.</p></div>
 
   <div class="card step"><span class="no">STEP 1</span><h3>사무입회</h3>
+    <div class="box" id="online" style="margin:0 0 24px" hidden><p class="big" style="font-size:20px">온라인으로 바로 신청하실 수 있습니다</p><p>교회별로 한 번만 작성하시면 되고, 원서 파일과 메일은 보내지 않으셔도 됩니다.</p><div class="btns" style="margin-top:12px"><a class="btn" href="apply.html">온라인 신청서 작성하기</a></div><p class="small" style="margin-top:12px">온라인 작성이 어려우시면 아래 방법으로 신청해 주시기 바랍니다.</p></div>
     <ol class="steps">
       <li><h4>입회 원서를 내려받습니다</h4><p>경남마산지방 SFC 네이버 카페에서 <b>'2027 중고생대회 입회'</b> 파일을 받습니다.</p>
         <div class="btns"><a class="btn" href="https://m.site.naver.com/2luP0" target="_blank" rel="noopener">네이버 카페 열기</a></div></li>
@@ -184,7 +185,7 @@
 
 <footer><img src="images/logo.png" alt="">경남마산&amp;경남남마산지방 학생신앙운동</footer>
 <div id="toast" role="status"></div>
-<script src="data.js"></script>
-<script src="script.js"></script>
+<script src="data.js?v=5"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

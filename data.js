@@ -16,6 +16,9 @@ const DATA = {
   ],
   deposit: 50000, // 선입회금
 
+  // 온라인 신청서를 받을 구글 스크립트 주소 (비워 두면 온라인 신청 버튼이 보이지 않습니다)
+  applyUrl: "https://script.google.com/macros/s/AKfycby4LxfdXHw2AUhV4DZDARXUTCc5AXHS2efl3NKtFqNfUTouhzn_FiG70_HuWATnv1VPRw/exec",
+
   // 입회 담당
   mail: "knuheejjh@naver.com",
   manager: { name: "사무부장 정지현", tel: "010-5590-6235" },
@@ -51,7 +54,7 @@ const DATA = {
   hours: [8, 24],
   table: [
     [
-      { at: [8.1, 12.6], kind: "note", icon: "party", name: "환영하고, 축복합니다!", sub: "13시부터 전국여전도회관<br>1층 로비에서 입회합니다" },
+      { at: [8.1, 12.6], kind: "note", icon: "party", name: "환영하고, 축복합니다!", sub: "13시부터 전국여전도<wbr>회관<br>1층 로비에서 입회합니다" },
       { at: [13, 14.5], time: "13:00–14:30", name: "입회", kind: "main", to: "join" },
       { at: [14.5, 16.5], time: "14:30–16:30", name: "개회 경건회", sub: "말씀 김대열 목사", kind: "main", to: "p-open" },
       { at: [16.5, 17], time: "16:30–17:00", name: "조별모임", kind: "group", to: "p-group" },
