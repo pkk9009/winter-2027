@@ -66,7 +66,7 @@ $("online").hidden = !D.applyUrl || Date.now() >= Date.parse(D.earlyEnd + "T23:5
 $("mailtxt").textContent = D.mail; $("acct").textContent = D.account; $("mgr").textContent = `${D.manager.name} (${D.manager.tel})`;
 const fill = () => {
   const c = $("church").value.trim() || "OO교회", e = encodeURIComponent;
-  const msg = `[2027 겨울 중고생대회] ${c} 입회 원서 메일 발송과 입금을 마쳤습니다. 확인 부탁드립니다.`;
+  const msg = `[2027 겨울 중고생대회] ${c} 입회 원서 제출과 입금을 마쳤습니다. 선입회 확인 부탁드립니다.`;
   $("mail").href = `mailto:${D.mail}?subject=${e(`[2027 겨울 중고생대회] ${c} 입회 원서`)}`;
   $("sms").href = `sms:${D.manager.tel}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? "&" : "?"}body=${e(msg)}`;
   $("smstxt").textContent = "문자 내용: " + msg;

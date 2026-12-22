@@ -115,6 +115,10 @@ form.onsubmit = async e => {
     const n = g => people.filter(p => g ? p.grade === g : !adult(p.grade)).length;
     $("doneP").textContent = [data.church, `운동원 ${n()}명`, n("교사") && `교사 ${n("교사")}명`, n("교역자") && `교역자 ${n("교역자")}명`, `접수번호 ${res.no}`].filter(Boolean).join(" · ");
     pay($("payDone"), people, data.small);
+    // 선입회 확인 문자: 신청한 교회 이름과 금액이 들어갑니다
+    const msg = `[2027 겨울 중고생대회] ${data.church} 선입회 신청(접수번호 ${res.no}, ${people.length}명)과 선입회금 ${won(people.length * D.deposit)} 입금을 마쳤습니다. 선입회 확인 부탁드립니다.`;
+    $("smsWho").textContent = `${D.manager.name} (${D.manager.tel})`; $("smsTxt").textContent = "문자 내용: " + msg;
+    $("sms").href = `sms:${D.manager.tel}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? "&" : "?"}body=${encodeURIComponent(msg)}`;
     $("doneCard").focus(); scrollTo(0, 0);
   } catch (err) {
     $("msg").textContent = `접수를 확인하지 못했습니다. ${/[가-힣]/.test(err.message) ? err.message + " " : ""}적으신 내용은 그대로 있으니 잠시 뒤 다시 눌러 주시기 바랍니다. 두 번 접수되지 않습니다. 계속 안 되면 ${who}에게 연락해 주시기 바랍니다.`;
